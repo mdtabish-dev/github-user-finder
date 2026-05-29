@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="github-icon.svg">
+  <title>GitLens</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+  <div class="orb orb5"></div>
+
+   <nav>
+    <div class="brand">Git<span>Lens</span></div>
+  </nav>
+
+  <div class="wrapper">
+ 
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <i class="ti ti-at"></i>
+      <input type="text" id="searchInput" placeholder="Enter GitHub username... e.g. torvalds" />
+    </div>
+    <button class="search-btn" id="searchBtn">
+      <i class="ti ti-search"></i> Search
+    </button>
+  </div>
+ 
+
+  <div id="empty">
+    <div class="icon-ring">
+      <img src="github-icon.svg" alt="GitHub Icon" class="ti ti-brand-github">
+    </div>
+    <div class="hero-title">GitHub <span>User</span> Finder</div>
+    <div class="hero-sub">Search any GitHub user and explore their profile — repos, followers, languages and much more</div>
+ 
+    <div class="suggestions">
+      <div class="sug-chip" onclick="quickSearch('torvalds')"><i class="ti ti-trending-up"></i>torvalds</div>
+      <div class="sug-chip" onclick="quickSearch('gaearon')"><i class="ti ti-trending-up"></i>gaearon</div>
+      <div class="sug-chip" onclick="quickSearch('sindresorhus')"><i class="ti ti-trending-up"></i>sindresorhus</div>
+      <div class="sug-chip" onclick="quickSearch('addyosmani')"><i class="ti ti-trending-up"></i>addyosmani</div>
+      <div class="sug-chip" onclick="quickSearch('yyx990803')"><i class="ti ti-trending-up"></i>yyx990803</div>
+    </div>
+ 
+    <div class="features">
+      <div class="feat-box">
+        <i class="ti ti-user-circle"></i>
+        <div class="feat-title">Profile Info</div>
+        <div class="feat-desc">Bio, location, company details</div>
+      </div>
+      <div class="feat-box">
+        <i class="ti ti-code"></i>
+        <div class="feat-title">Top Repos</div>
+        <div class="feat-desc">Stars and fork count</div>
+      </div>
+      <div class="feat-box">
+        <i class="ti ti-chart-bar"></i>
+        <div class="feat-title">Languages</div>
+        <div class="feat-desc">Most used programming languages</div>
+      </div>
+    </div>
+  </div>
+ 
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Fetching data from GitHub...</p>
+  </div>
+ 
+
+  <div id="error">
+    <i class="ti ti-user-x"></i>
+    <h3>User not found</h3>
+    <p id="errMsg">This username does not exist. Please check and try again.</p>
+  </div>
+ 
+
+  <div id="result">
+    <div class="main-grid">
+ 
+
+      <div class="glass-card profile-left">
+        <div class="av-ring">
+          <div class="av-inner">
+            <img id="avatar" src="" alt="avatar" />
+          </div>
+        </div>
+        <div class="p-name" id="fullName">—</div>
+        <div class="p-login" id="loginName">—</div>
+        <div class="p-bio" id="bio"></div>
+ 
+        <div class="stat-chips">
+          <div class="chip"><div class="chip-n" id="repoCount">—</div><div class="chip-l">Repos</div></div>
+          <div class="chip"><div class="chip-n" id="followerCount">—</div><div class="chip-l">Followers</div></div>
+          <div class="chip"><div class="chip-n" id="followingCount">—</div><div class="chip-l">Following</div></div>
+          <div class="chip"><div class="chip-n" id="gistCount">—</div><div class="chip-l">Gists</div></div>
+        </div>
+ 
+        <div class="meta-list" id="metaList"></div>
+ 
+        <a class="gh-btn" id="ghLink" href="#" target="_blank" rel="noopener">
+          <i class="ti ti-brand-github"></i> View on GitHub
+        </a>
+      </div>
+
+      <div class="right-col">
+ 
+
+        <div class="glass-card">
+          <div class="section-head">TOP REPOSITORIES</div>
+          <div id="repoList"></div>
+        </div>
+ 
+        <div class="glass-card">
+          <div class="section-head">TOP LANGUAGES</div>
+          <div class="lang-bars" id="langBars"></div>
+        </div>
+ 
+        <div class="glass-card">
+          <div class="section-head">CONTRIBUTION ACTIVITY (SIMULATED)</div>
+          <div class="heat-grid" id="heatGrid"></div>
+        </div>
+ 
+      </div>
+    </div>
+  </div>
+ 
+</div>
+
+</body>
+<script src="script.js"></script>
+</html>
